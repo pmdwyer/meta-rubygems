@@ -8,9 +8,10 @@ class RubyGemsTestExceptions():
 
     exec_wrapper_skips = {
         "gauntlet": "some internal weirdness",
+        "jmespath.rb": "seems to require some kind of input",
+        "jsonpath": "seems to require some kind of input",
         "restclient": "need an URL parameter",
         "setup": "unknown issue with ruby load function",
-        "jmespath.rb": "seems to require some kind of input",
     }
 
     loadable_skips = {
@@ -25,10 +26,11 @@ class RubyGemsTestExceptions():
         "gauntlet_flog": "causes a SIGKILL",
         "gauntlet_grep": "causes a SIGKILL",
         "gauntlet_parser": "causes a SIGKILL",
+        "hiera_puppet": "uninitialized constant Puppet (NameError)",
         "jekyll-sass-converter": "module:Jekyll: uninitialized constant Jekyll::Page (NameError)",
         "jeventmachine": "`require': cannot load such file -- java (LoadError)",
-        "ms_rest_azure": "uninitialized constant Faraday::Response::Middleware (NameError)",
         "ms_rest": "uninitialized constant Faraday::Response::Middleware (NameError)",
+        "ms_rest_azure": "uninitialized constant Faraday::Response::Middleware (NameError)",
         "proxifier": "uninitialized class variable @@schemes",
         "ruby20_parser": "not the parser you are looking for",
         "ruby21_parser": "not the parser you are looking for",
@@ -40,6 +42,7 @@ class RubyGemsTestExceptions():
         "ruby27_parser": "not the parser you are looking for",
         "ruby30_parser": "uninitialized constant RubyParser",
         "ruby31_parser": "uninitialized constant RubyParser",
+        "ruby32_parser": "uninitialized constant RubyParser",
         "simplecov-html": "needs extra configuration -> uninitialized constant SimpleCov (NameError)",
         "syslog-formatter": "module needs upfront configuration of a logging provider",
         "version": "needs extra configuration -> uninitialized constant Azure (NameError)",

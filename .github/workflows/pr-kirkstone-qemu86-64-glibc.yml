@@ -19,15 +19,14 @@ jobs:
       LC_ALL: en_US.UTF-8
       LANG: en_US.UTF-8
       LANGUAGE: en_US.UTF-8
+      WORKSPACE: /opt/build
+      TOPDIR: /opt/build
+      TEMPLATECONF: /opt/build/sources/meta-rubygems/conf/templates/rubygems-arm64-glibc
 
     runs-on: ubuntu-latest
 
     container:
       image: privkweihmann/yocto-sca-minimal:2004
-      env:
-        WORKSPACE: /opt/build
-        TOPDIR: /opt/build
-        TEMPLATECONF: /opt/build/sources/meta-rubygems/conf/variant/rubygems-arm64-glibc
       volumes:
         - ${{ github.workspace }}:/opt/build
       options: --privileged --user=yoctouser
@@ -51,7 +50,12 @@ jobs:
         uses: priv-kweihmann/meta-sca-ci-utils/addlayer@latest
         with:
           repo: git://git.yoctoproject.org/poky.git
+<<<<<<< HEAD:.github/workflows/pr-kirkstone-qemu86-64-glibc.yml
           ref: 2b49a8fbf0c7965982e50e6e2643b17523c119c9
+=======
+          ref: 1fb353995c7fbfaa9f1614ed52a4a6aa04ccae5a
+          branch: none
+>>>>>>> f023803dfeae8d5e5414b5feb4b7dce2b5ff55d3:.github/workflows/pr-master-qemu86-64-glibc.yml
           add-layer: "0"
       - name: checkout (meta-rubygems)
         uses: priv-kweihmann/meta-sca-ci-utils/addlayer@latest
@@ -64,40 +68,67 @@ jobs:
         uses: priv-kweihmann/meta-sca-ci-utils/addlayer@latest
         with:
           repo: git://git.openembedded.org/meta-openembedded
+<<<<<<< HEAD:.github/workflows/pr-kirkstone-qemu86-64-glibc.yml
           ref: 9cf4ebeb3de524009a73f49722489dc4aa183adb
           add-layer: "0"
+=======
+          ref: 5a02b76b82d1f48986212c33dddf7986385c79ef
+          branch: none
+          add-layer: "0"
+      - name: configure (caches)
+        id: caches
+        uses: actions/cache@v3
+        with:
+          path: /opt/build/sstate-cache
+          key: rubygems-arm64-glibc-${{ env.SCM_BRANCH }}-${{ github.base_ref }}
+          restore-keys: |
+            rubygems-arm64-glibc-${{ env.SCM_BRANCH }}-
+      - name: configure (caches fallback)
+        if: ${{ ! steps.caches.outputs.cache-hit }}
+        run: |
+          mkdir -p /opt/build/sstate-cache
+>>>>>>> f023803dfeae8d5e5414b5feb4b7dce2b5ff55d3:.github/workflows/pr-master-qemu86-64-glibc.yml
       - name: activate (caches)
         uses: priv-kweihmann/meta-sca-ci-utils/addvar@latest
         with:
           variable: SSTATE_DIR
           value: "${WORKSPACE}/sstate-cache"
-      - if: env.BUILD_GLIBC == '1'
-        name: build (glibc)
+      - name: build (glibc)
         uses: priv-kweihmann/meta-sca-ci-utils/buildstep@latest
         with:
           target: glibc
-      - if: env.BUILD_KERNEL == '1'
-        name: build (kernel)
+          ignore-exit-codes: 124 137
+      - name: build (kernel)
         uses: priv-kweihmann/meta-sca-ci-utils/buildstep@latest
         with:
           target: linux-yocto
-      - if: env.BUILD_QEMUSYSTEM == '1'
-        name: build (qemu-system)
+          ignore-exit-codes: 124 137
+      - name: build (qemu-system)
         uses: priv-kweihmann/meta-sca-ci-utils/buildstep@latest
         with:
           target: qemu-system-native
-      - name: setup (rm_work_and_downloads)
-        uses: priv-kweihmann/meta-sca-ci-utils/addvar@latest
+          ignore-exit-codes: 124 137
+      - name: build (tools 1st part)
+        uses: priv-kweihmann/meta-sca-ci-utils/buildstep@latest
         with:
-          variable: INHERIT
-          operation: " += "
-          value: "rm_work_and_downloads rubygemsdebug"
+          target: "openssl perl"
+          ignore-exit-codes: 124 137
+      - name: build (tools 2nd part)
+        uses: priv-kweihmann/meta-sca-ci-utils/buildstep@latest
+        with:
+          target: "ruby gmp yajl libxml2 libxslt krb5 libffi"
+          ignore-exit-codes: 124 137
       - name: build (core-image-minimal-rubygems)
         uses: priv-kweihmann/meta-sca-ci-utils/buildstep@latest
         with:
           target: core-image-minimal-rubygems
+          ignore-exit-codes: 124 137
       - name: test (core-image-minimal-rubygems)
         uses: priv-kweihmann/meta-sca-ci-utils/testimage@latest
         with:
           target: core-image-minimal-rubygems
           tapgen: "0"
+      - name: print disk usage
+        if: always()
+        uses: priv-kweihmann/meta-sca-ci-utils/diskusage@latest
+  

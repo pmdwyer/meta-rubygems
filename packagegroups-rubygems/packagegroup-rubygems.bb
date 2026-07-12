@@ -9,6 +9,8 @@ RDEPENDS:${PN} += "\
     rubygems-ast \
     rubygems-aws-eventstream \
     rubygems-aws-partitions \
+    rubygems-aws-sdk-accessanalyzer \
+    rubygems-aws-sdk-account \
     rubygems-aws-sdk-alexaforbusiness \
     rubygems-aws-sdk-amplify \
     rubygems-aws-sdk-apigateway \
@@ -57,6 +59,7 @@ RDEPENDS:${PN} += "\
     rubygems-aws-sdk-kinesis \
     rubygems-aws-sdk-kms \
     rubygems-aws-sdk-lambda \
+    rubygems-aws-sdk-macie2 \
     rubygems-aws-sdk-mq \
     rubygems-aws-sdk-networkfirewall \
     rubygems-aws-sdk-networkmanager \
@@ -84,6 +87,7 @@ RDEPENDS:${PN} += "\
     rubygems-aws-sdk-synthetics \
     rubygems-aws-sdk-transfer \
     rubygems-aws-sdk-waf \
+    rubygems-aws-sdk-wafv2 \
     rubygems-aws-sigv2 \
     rubygems-aws-sigv4 \
     rubygems-axiom-types \
@@ -101,13 +105,16 @@ RDEPENDS:${PN} += "\
     rubygems-chef-utils \
     rubygems-chef-vault \
     rubygems-chef-zero \
+    rubygems-childprocess \
     rubygems-codeclimate-engine-rb \
     rubygems-coderay \
     rubygems-coercible \
     rubygems-colorator \
     rubygems-concurrent-ruby \
     rubygems-connection-pool \
+    rubygems-cookiejar \
     rubygems-cookstyle \
+    rubygems-coolline \
     rubygems-corefoundation \
     rubygems-declarative \
     rubygems-declarative-option \
@@ -117,7 +124,17 @@ RDEPENDS:${PN} += "\
     rubygems-docile \
     rubygems-docker-api \
     rubygems-domain-name \
+    rubygems-dry-configurable \
+    rubygems-dry-core \
+    rubygems-dry-inflector \
+    rubygems-dry-initializer \
+    rubygems-dry-logic \
+    rubygems-dry-schema \
+    rubygems-dry-struct \
+    rubygems-dry-types \
     rubygems-ed25519 \
+    rubygems-em-http-request \
+    rubygems-em-socksify \
     rubygems-em-websocket \
     rubygems-equalizer \
     rubygems-erubi \
@@ -148,12 +165,21 @@ RDEPENDS:${PN} += "\
     rubygems-gauntlet \
     rubygems-gems \
     rubygems-google-api-client \
+    rubygems-google-apis-admin-directory-v1 \
+    rubygems-google-apis-cloudkms-v1 \
+    rubygems-google-apis-cloudresourcemanager-v1 \
+    rubygems-google-apis-compute-v1 \
     rubygems-google-apis-core \
     rubygems-google-apis-discovery-v1 \
     rubygems-google-apis-generator \
+    rubygems-google-apis-iam-v1 \
+    rubygems-google-apis-monitoring-v3 \
+    rubygems-google-apis-storage-v1 \
+    rubygems-google-cloud-env \
     rubygems-googleauth \
     rubygems-gssapi \
     rubygems-gyoku \
+    rubygems-hashdiff \
     rubygems-hashie \
     rubygems-hiera \
     rubygems-highline \
@@ -175,10 +201,13 @@ RDEPENDS:${PN} += "\
     rubygems-jekyll-watch \
     rubygems-jmespath \
     rubygems-json \
+    rubygems-jsonpath \
     rubygems-jwt \
+    rubygems-k8s-ruby \
     rubygems-kramdown \
     rubygems-kramdown-parser-gfm \
     rubygems-kwalify \
+    rubygems-language-server-protocol \
     rubygems-launchy \
     rubygems-libyajl2 \
     rubygems-license-acceptance \
@@ -206,6 +235,7 @@ RDEPENDS:${PN} += "\
     rubygems-ms-rest-azure \
     rubygems-multi-json \
     rubygems-multipart-post \
+    rubygems-mutex-m \
     rubygems-net-http-persistent \
     rubygems-net-netconf \
     rubygems-net-scp \
@@ -226,10 +256,12 @@ RDEPENDS:${PN} += "\
     rubygems-pastel \
     rubygems-path-expander \
     rubygems-pathutil \
+    rubygems-patron \
     rubygems-plist \
     rubygems-progress-bar \
     rubygems-proxifier \
     rubygems-pry \
+    rubygems-pry-coolline \
     rubygems-public-suffix \
     rubygems-puppet \
     rubygems-puppet-resource-api \
@@ -238,6 +270,7 @@ RDEPENDS:${PN} += "\
     rubygems-rainbow \
     rubygems-rb-fsevent \
     rubygems-rb-inotify \
+    rubygems-recursive-open-struct \
     rubygems-reek \
     rubygems-regexp-parser \
     rubygems-representable \
@@ -273,9 +306,11 @@ RDEPENDS:${PN} += "\
     rubygems-simplecov-json-formatter \
     rubygems-slop \
     rubygems-specinfra \
+    rubygems-sqlite3 \
     rubygems-sslshake \
     rubygems-strings \
     rubygems-strings-ansi \
+    rubygems-sys-filesystem \
     rubygems-syslog-logger \
     rubygems-systemu \
     rubygems-terminal-table \
@@ -289,6 +324,7 @@ RDEPENDS:${PN} += "\
     rubygems-train-aws \
     rubygems-train-core \
     rubygems-train-habitat \
+    rubygems-train-kubernetes \
     rubygems-train-rest \
     rubygems-train-winrm \
     rubygems-tty-box \
@@ -315,6 +351,7 @@ RDEPENDS:${PN} += "\
     rubygems-wisper \
     rubygems-wmi-lite \
     rubygems-yajl-ruby \
+    rubygems-yaml-safe-load-stream3 \
     rubygems-yard \
     rubygems-zeitwerk \
 "

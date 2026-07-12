@@ -11,25 +11,20 @@ jobs:
   buildrun:
     name: "build"
     env:
-      BUILD_EXPORT: 1
-      SCM_BRANCH: kirkstone
-      BUILD_GLIBC: 1
-      BUILD_KERNEL: 1
+      SCM_BRANCH: master
       BUILD_MAXRUNTIME: 21000
-      BUILD_QEMUSYSTEM: 1
       PYTHONIOENCODING: utf8
       LC_ALL: en_US.UTF-8
       LANG: en_US.UTF-8
       LANGUAGE: en_US.UTF-8
+      WORKSPACE: /opt/build
+      TOPDIR: /opt/build
+      TEMPLATECONF: /opt/build/sources/meta-rubygems/conf/templates/rubygems-arm64-glibc
 
     runs-on: ubuntu-latest
 
     container:
       image: privkweihmann/yocto-sca-minimal:2004
-      env:
-        WORKSPACE: /opt/build
-        TOPDIR: /opt/build
-        TEMPLATECONF: /opt/build/sources/meta-rubygems/conf/templates/rubygems-arm64-glibc
       volumes:
         - ${{ github.workspace }}:/opt/build
       options: --privileged --user=yoctouser
@@ -45,7 +40,11 @@ jobs:
         uses: priv-kweihmann/meta-sca-ci-utils/addlayer@latest
         with:
           repo: git://git.yoctoproject.org/poky.git
+<<<<<<< HEAD:.github/workflows/cron-kirkstone-qemu86-64-bump.yml
           ref: 2b49a8fbf0c7965982e50e6e2643b17523c119c9
+=======
+          ref: 1fb353995c7fbfaa9f1614ed52a4a6aa04ccae5a
+>>>>>>> f023803dfeae8d5e5414b5feb4b7dce2b5ff55d3:.github/workflows/cron-master-qemu86-64-bump.yml
           branch: none
           remove-git: "0"
           add-layer: "0"
@@ -60,7 +59,11 @@ jobs:
         uses: priv-kweihmann/meta-sca-ci-utils/addlayer@latest
         with:
           repo: git://git.openembedded.org/meta-openembedded
+<<<<<<< HEAD:.github/workflows/cron-kirkstone-qemu86-64-bump.yml
           ref: 9cf4ebeb3de524009a73f49722489dc4aa183adb
+=======
+          ref: 5a02b76b82d1f48986212c33dddf7986385c79ef
+>>>>>>> f023803dfeae8d5e5414b5feb4b7dce2b5ff55d3:.github/workflows/cron-master-qemu86-64-bump.yml
           branch: none
           remove-git: "0"
           add-layer: "0"
